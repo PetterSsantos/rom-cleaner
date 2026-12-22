@@ -17,11 +17,16 @@ def save(cfg: dict) -> None:
 
 def ensure_paths() -> dict:
     cfg = load()
-    if "roms_dir" in cfg and "room_dir" in cfg:
-        return cfg
+    if "roms_dir" in cfg and "romm_dir" in cfg:
+        if Path(cfg["roms_dir"]).is_dir() and Path(cfg["romm_dir"]).is_dir():
+            return cfg
 
-    print("Primeira execução: informe os diretórios.")
-    cfg["roms_dir"] = input("Pasta de entrada (ROMs baixadas): ").strip()
-    cfg["room_dir"] = input("Pasta do RomM (destino): ").strip()
+    print("Configuração pendente: informe os diretórios.")
+    cfg["roms_dir"] = input(
+        f"Pasta de entrada (ROMs) [{cfg.get('roms_dir', '')}]: "
+    ).strip() or cfg.get("roms_dir", "")
+    cfg["romm_dir"] = input(
+        f"Pasta do RomM [{cfg.get('romm_dir', '')}]: "
+    ).strip() or cfg.get("romm_dir", "")
     save(cfg)
     return cfg
